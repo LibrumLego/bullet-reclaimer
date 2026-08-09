@@ -1,91 +1,76 @@
-# 탄환 회수자 · Bullet Reclaimer
+# 탄환 회수자 - Bullet Reclaimer
 
-> 시간을 멈춰 단 한 발의 반사 궤적을 설계하고, 무방비 상태로 탄환을 회수하는 탑다운 액션 게임.
+> 단 한 발의 탄환을 벽에 반사시켜 적을 제거하고, 무방비 상태에서 직접 회수하는 탑다운 리코셰 액션 게임.
 
-[플레이하기](https://librumlego.github.io/bullet-reclaimer/) · [NAN 2026 Game × AI Hackathon 제출 프로젝트](https://nan2026.nhn.com/)
+[웹 플레이](https://librumlego.github.io/bullet-reclaimer/) · [소스 코드](https://github.com/LibrumLego/bullet-reclaimer) · [NAN 2026](https://nan2026.nhn.com/)
 
-## 핵심 한 줄
+## 게임 개요
 
-**총알은 단 한 발. 쏜 뒤에는 직접 주워 와야 한다.**
+플레이어는 한 발의 탄환만 보유한다. 마우스를 누르는 동안 시간이 멈추고 최초 발사 방향을 결정할 수 있다. 발사 후에는 탄환의 모든 이동 결과가 확정될 때까지 플레이어와 적이 멈춘다. 탄환이 멈추면 플레이어는 비무장 상태가 되어 강화된 적을 피해 탄환을 회수해야 한다.
 
-탄환은 적과 플레이어 모두를 한 번에 쓰러뜨린다. 조준과 탄환 비행 중에는 전장이 멈추며, 탄환이 멈춘 뒤 플레이어와 적이 동시에 다시 움직인다. 빗나간 탄환을 회수하러 가는 길 자체가 다음 전투의 리스크가 된다.
+5개 구역을 돌파한 뒤, 보호막 4단계와 돌진·점프·탄막 패턴을 가진 코어 보스를 처치하면 게임을 완료한다. 일반 구역은 매 진입 시 무작위 시드로 맵 배치를 만들며, 화면 상단의 `SEED`로 같은 전장을 다시 확인할 수 있다. 보스전은 설계된 고정 전장이다.
 
-## 현재 플레이 버전
+## 조작법
 
-- `WASD` 또는 방향키: 이동
-- 마우스 버튼을 누르고 있는 동안: 시간 정지 및 반사 경로 조준
-- 마우스 버튼을 놓기: 탄환 발사
-- 조준 중 우클릭 또는 `Esc`: 조준 취소 후 즉시 전투 재개
-- `R`: 즉시 재시작
-- 탄환: 벽과 장애물에 최대 5회 반사
-- 적, 플레이어, 자신의 탄환: 모두 한 번 맞으면 즉사
-- 탄환 비행 중 플레이어와 적 모두 정지해 도탄 결과에 집중
-- 탄환 미보유 중 적 이동 속도 20% 상승, 눈빛·경고 테두리 강화
-- 회수 단계에서는 적 경로 갱신과 돌진 재사용 시간이 단축
-- 후반 적 수가 줄면 추가 압박, 돌진 공격과 근접 회피 슬로모션 발동
-- 먼 거리 회수·도탄·연속 처치·근접 회피에 따른 `RISK` 보너스 점수
+| 입력 | 동작 |
+| --- | --- |
+| `WASD` 또는 방향키 | 이동 |
+| 마우스 좌클릭 길게 | 시간 정지 후 최초 발사 방향 조준 |
+| 좌클릭 놓기 | 탄환 발사 |
+| 우클릭 또는 `Esc` | 조준 취소 |
+| `R` | 현재 구역을 새 시드로 재시작 |
 
-5개의 전투 구역은 반사 각도와 회수 경로를 단계적으로 익히도록 구성되어 있습니다. 적을 모두 제거하면 다음 구역으로 이동하며, 마지막 구역에서는 보호막을 세 번 파괴해야 하는 코어 보스가 등장합니다. 적에게 닿거나 돌아온 탄환에 맞으면 즉시 실패합니다.
+## 규칙
 
-## 게임 루프
+- 탄환은 벽과 장애물에 최대 5회 반사된다.
+- 적, 플레이어, 플레이어의 탄환은 모두 한 번 맞으면 파괴된다.
+- 탄환이 비행하거나 바닥에 멈춘 뒤에는 적이 더 적극적으로 움직인다.
+- 적과 탄환이 가까워질수록 회수 경고와 위험 보상(`RISK`)이 커진다.
+- 사수 적은 조준 경고 후 탄환을 발사한다. 일부 적과 보스는 예고 후 돌진한다.
 
-1. 적이 움직이는 상황에서 안전한 위치를 잡는다.
-2. 마우스를 누르면 시간이 멈추고 반사 예상 궤적이 표시된다.
-3. 발사하면 전장은 정지한 채 탄환의 도탄 결과가 끝까지 재생된다.
-4. 탄환이 멈추면 시간이 다시 흐르고, 적을 피해 접근해 회수한다.
-5. 모든 적을 제거할 때까지 반복한다.
+## 실행 방법
 
-## 개발 현황
+### 웹 플레이
 
-- [x] Phaser + TypeScript + Vite 웹 게임 기반
-- [x] GitHub Pages 자동 배포
-- [x] 조준 중 시간 정지와 다중 반사 가이드
-- [x] 단일 탄환 발사, 반사, 정지, 회수
-- [x] 적 추적, 연속 충돌 판정, 승리/실패 및 재시작
-- [x] 데이터 기반 스테이지 5개와 보호막 보스 1종
-- [x] 코드 생성 효과음, 파티클, 카메라 흔들림, 시간 정지 연출
-- [x] 코드 생성 픽셀 캐릭터·적·대형 보스와 현대적인 전술 아레나
-- [x] 가속·감속 기반 플레이어 이동과 보간된 적 추적 움직임
-- [x] 탄환 미보유·후반 압박·돌진·근접 회피·위험 보상 시스템
-- [x] 압축 전장·고빈도 추적·조준 취소로 회수 판단 압박 강화
-- [x] 게임·스테이지·충돌·사운드 모듈 분리
-- [ ] 제출용 플레이 영상 및 PDF 문서 완성
+https://librumlego.github.io/bullet-reclaimer/
 
-## 기술 구성
+별도 설치나 유료 라이선스 없이 최신 데스크톱 브라우저에서 실행할 수 있다.
 
-- [Phaser 3](https://phaser.io/): 2D 렌더링과 입력 처리
-- [TypeScript](https://www.typescriptlang.org/): 게임 상태와 반사 로직
-- [Vite](https://vite.dev/): 개발 및 정적 웹 빌드
-- GitHub Actions + GitHub Pages: 자동 배포
-
-현재 그래픽은 코드로 그린 도형만 사용하며, 외부 이미지·사운드 에셋은 사용하지 않았습니다.
-
-## 로컬 실행
+### 로컬 실행
 
 ```powershell
-npm.cmd install
-npm.cmd run dev
+npm install
+npm run dev
 ```
 
-프로덕션 빌드:
+배포 빌드와 테스트:
 
 ```powershell
-npm.cmd run build
-npm.cmd run preview
+npm run build
+npm test
 ```
 
-충돌 계산 테스트:
+## 제출 자료
 
-```powershell
-npm.cmd test
-```
+| 제출물 | 경로 / 링크 |
+| --- | --- |
+| 플레이 가능한 웹 빌드 및 전체 소스 | [GitHub Pages](https://librumlego.github.io/bullet-reclaimer/) / [GitHub](https://github.com/LibrumLego/bullet-reclaimer) |
+| 플레이 동영상 | YouTube URL은 영상 업로드 후 기입 |
+| 게임 소개 및 설명 문서 | [PDF](output/pdf/bullet-reclaimer-game-introduction.pdf) |
+| AI 활용 기술 문서 | [PDF](output/pdf/bullet-reclaimer-ai-usage.pdf) |
+| 팀 소개 문서 | [PDF](output/pdf/bullet-reclaimer-team-introduction.pdf) |
 
-Windows 환경에서 개발 서버는 `127.0.0.1`에만 바인딩됩니다.
+## 기술 구성 및 검증
 
-## 제출 문서
+- Phaser 3, TypeScript, Vite
+- GitHub Actions와 GitHub Pages 자동 배포
+- 충돌·경로 탐색·위험 보상·상태 전이·시드 맵 검증 자동 테스트
+- `npm run build`와 22개 자동 테스트 통과 기준으로 반영
 
-- [AI 활용 기록](docs/ai-usage-log.md)
-- [사전과제 제출 체크리스트](docs/submission-checklist.md)
-- [게임 소개 및 설명 PDF](output/pdf/bullet-reclaimer-game-introduction.pdf)
-- [AI 활용 기술 PDF](output/pdf/bullet-reclaimer-ai-usage.pdf)
-- [45초 플레이 영상 촬영 구성](docs/video-shot-list.md)
+## 외부 라이브러리와 에셋
+
+- 게임 코드와 게임 내 효과음은 프로젝트에서 직접 구현했다.
+- 캐릭터 이동 시트와 아레나 바닥 이미지는 OpenAI Image Generation을 이용해 생성한 뒤, 크로마키 제거·프레임 분리·발 기준선 정렬을 거쳐 프로젝트 전용 에셋으로 사용했다.
+- 런타임 라이브러리: [Phaser 3](https://phaser.io/) (MIT), [TypeScript](https://www.typescriptlang.org/) (Apache-2.0), [Vite](https://vite.dev/) (MIT).
+
+상세한 AI 사용 내역과 프롬프트는 [AI 활용 기술 문서](output/pdf/bullet-reclaimer-ai-usage.pdf)에 정리되어 있다.
