@@ -1,3 +1,24 @@
+![Bullet Reclaimer](portfolio-banner.svg)
+
+<div align="center">
+<h3>시간을 멈춰 도탄을 설계하고, 단 한 발의 탄환을 직접 회수하는 웹 액션 게임.</h3>
+<p>TypeScript · Phaser 3 · Vite · GitHub Pages</p>
+<p><a href="https://app.notion.com/p/3b7694a29402810e9b12d686ce72df94">프로젝트 스토리 ↗</a> · <a href="https://librumlego.github.io/bullet-reclaimer/">바로 플레이 ↗</a> · <a href="https://github.com/LibrumLego">개발자 포트폴리오 ↗</a></p>
+</div>
+
+---
+
+## At a glance
+
+| 제품 경험 | 구현 포인트 |
+| :--- | :--- |
+| 시간을 멈춰 도탄을 설계하고, 단 한 발의 탄환을 직접 회수하는 웹 액션 게임. | 조준 → 발사 → 회수의 상태 전환과 반사 궤적, 적의 압박을 게임 규칙으로 연결합니다. |
+
+개인 프로젝트 · 브라우저 플레이 가능
+
+<details>
+<summary><strong>기능 · 구조 · 로컬 실행 가이드</strong></summary>
+
 # 탄환 회수자 · Bullet Reclaimer
 
 > 시간을 멈춰 단 한 발의 반사 궤적을 설계하고, 무방비 상태로 탄환을 회수하는 탑다운 액션 게임.
@@ -60,7 +81,7 @@
 - [Vite](https://vite.dev/): 개발 및 정적 웹 빌드
 - GitHub Actions + GitHub Pages: 자동 배포
 
-현재 그래픽은 코드로 그린 도형만 사용하며, 외부 이미지·사운드 에셋은 사용하지 않았습니다.
+그래픽 구성에는 코드 기반 도형·효과와 `src/assets`의 캐릭터 스프라이트 이미지가 함께 사용됩니다. AI 활용 과정은 아래 활용 기록에서 확인할 수 있습니다.
 
 ## 로컬 실행
 
@@ -91,3 +112,10 @@ Windows 환경에서 개발 서버는 `127.0.0.1`에만 바인딩됩니다.
 - [게임 소개 및 설명 PDF](output/pdf/bullet-reclaimer-game-introduction.pdf)
 - [AI 활용 기술 PDF](output/pdf/bullet-reclaimer-ai-usage.pdf)
 - [45초 플레이 영상 촬영 구성](docs/video-shot-list.md)
+
+
+</details>
+
+---
+
+<sub>Jimin Kook · LibrumLego / 프로젝트 설명과 실행 가이드는 저장소 기준으로 관리합니다.</sub>
