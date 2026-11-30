@@ -3,7 +3,7 @@
 <div align="center">
 <h3>시간을 멈춰 도탄을 설계하고, 단 한 발의 탄환을 직접 회수하는 웹 액션 게임.</h3>
 <p>TypeScript · Phaser 3 · Vite · GitHub Pages</p>
-<p><a href="https://app.notion.com/p/3b7694a29402810e9b12d686ce72df94">프로젝트 스토리 ↗</a> · <a href="https://librumlego.github.io/bullet-reclaimer/">바로 플레이 ↗</a> · <a href="https://github.com/LibrumLego">개발자 포트폴리오 ↗</a></p>
+<p><a href="https://librumlego.github.io/bullet-reclaimer/">바로 플레이 ↗</a> · <a href="https://github.com/LibrumLego">개발자 포트폴리오 ↗</a></p>
 </div>
 
 ---
